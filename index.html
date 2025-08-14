@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PhiloJS • Blog clásico de JS + podcast</title>
+  <meta name="description" content="Blog de JavaScript con temática clásica/filosófica y episodios de podcast" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-wrap">
+      <div class="brand" aria-label="PhiloJS home">
+        <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true" style="color:var(--brand)">
+          <rect x="20" y="24" width="24" height="22" rx="3" fill="currentColor" opacity=".15"></rect>
+          <path d="M16 24h32M22 24c0-4 3-7 7-7s7 3 7 7M35 24c0-4 3-7 7-7s7 3 7 7" stroke="currentColor" stroke-width="2" fill="none"/>
+        </svg>
+        <div>
+          <h1>PhiloJS</h1>
+          <small>JavaScript con espíritu clásico</small>
+        </div>
+      </div>
+
+      <div class="controls">
+        <input id="search" class="search" placeholder="Buscar temas o tags…" aria-label="Buscar" />
+        <button id="newPostBtn" class="btn">+ Nuevo post</button>
+        <button id="exportBtn" class="btn btn-ghost">Exportar JSON</button>
+
+        <button id="themeBtn" class="switch" aria-label="Cambiar tema" title="Cambiar tema">
+          <span class="philo-icon" aria-hidden="true"></span>
+          <span class="track"><span class="thumb"></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="panel">
+        <h2>Filosofía aplicada al código:<br> <span style="color:var(--brand)">episodios + artículos</span></h2>
+        <p>Del podcast al blog: cada episodio trae notas, citas y ejemplos JS.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRID DE POSTS -->
+  <main class="container">
+    <div id="grid" class="grid" role="list"></div>
+    <p id="empty" style="display:none; text-align:center; color:var(--muted)">No hay resultados para tu búsqueda.</p>
+  </main>
+
+  <footer class="footer">
+    <div class="container" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap">
+      <span>© <span id="year"></span> PhiloJS — Hecho con ☕ y preguntas incómodas.</span>
+      <span style="display:flex;gap:.75rem"><a href="#">RSS</a><a href="#">Contacto</a><a href="#">GitHub</a></span>
+    </div>
+  </footer>
+
+  <!-- MODAL NUEVO POST -->
+  <dialog id="postDialog" class="modal">
+    <form id="postForm" method="dialog" class="modal-box">
+      <h3>Nuevo post</h3>
+      <label>Título
+        <input required name="title" placeholder="Ej: Estoicismo para debuggear" />
+      </label>
+
+      <label>Fecha
+        <input required type="date" name="date" />
+      </label>
+
+      <label>Tags (separados por coma)
+        <input name="tags" placeholder="filosofía, debugging, hábitos" />
+      </label>
+
+      <label>Audio URL (opcional)
+        <input name="audio" placeholder="https://..." />
+      </label>
+
+      <label>Resumen / Extracto
+        <textarea required name="excerpt" rows="3" placeholder="Breve descripción del episodio/post"></textarea>
+      </label>
+
+      <menu class="modal-actions">
+        <button value="cancel" class="btn btn-ghost">Cancelar</button>
+        <button id="savePostBtn" class="btn" value="default">Guardar</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

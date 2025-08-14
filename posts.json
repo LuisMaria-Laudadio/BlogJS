@@ -1,0 +1,26 @@
+[
+  {
+    "id": "1",
+    "title": "El mito de la cueva y los frameworks",
+    "date": "2025-08-12",
+    "tags": ["filosofía", "frontend", "arquitectura"],
+    "audio": "#",
+    "excerpt": "¿Vemos la “realidad” del DOM o solo las sombras que proyectan nuestros frameworks? Paralelos entre la alegoría de la cueva y la abstracción en UI."
+  },
+  {
+    "id": "2",
+    "title": "Estoicismo para debuggear sin morir en el intento",
+    "date": "2025-08-05",
+    "tags": ["estoicismo", "debugging", "hábitos"],
+    "audio": "#",
+    "excerpt": "De la dicotomía del control a los breakpoints: técnicas estoicas para mantener la calma cuando todo rompe en producción."
+  },
+  {
+    "id": "3",
+    "title": "El eterno retorno de los efectos secundarios",
+    "date": "2025-07-28",
+    "tags": ["filosofía", "estado", "react"],
+    "audio": "#",
+    "excerpt": "Nietzsche y los side effects: si tu app volviera a ejecutarse infinitas veces, ¿cómo diseñarías su estado?"
+  }
+]

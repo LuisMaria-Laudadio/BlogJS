@@ -1,0 +1,87 @@
+:root {
+  --bg: #f8f7f4;
+  --bg-soft: #ffffff;
+  --text: #1a1a1a;
+  --muted: #6b7280;
+  --brand: #b7791f;
+  --ring: rgba(0,0,0,.06);
+  --card: rgba(255,255,255,.8);
+}
+:root.dark {
+  --bg: #0b0b10;
+  --bg-soft: #121218;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --brand: #fbbf24;
+  --ring: rgba(255,255,255,.08);
+  --card: rgba(18,18,24,.8);
+}
+* { box-sizing: border-box }
+html, body { height: 100% }
+body {
+  margin: 0;
+  font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Inter, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Layout */
+.container { max-width: 1080px; margin: 0 auto; padding: 0 1rem }
+.navbar { position: sticky; top: 0; z-index: 30; backdrop-filter: blur(8px); border-bottom: 1px solid var(--ring); background: color-mix(in oklab, var(--bg-soft) 70%, transparent) }
+.nav-wrap { display:flex; align-items:center; justify-content:space-between; padding: .75rem 0 }
+.brand { display:flex; gap:.75rem; align-items:center }
+.brand h1 { margin:0; font-weight:900; letter-spacing:.2px; font-size:1.15rem }
+.brand small { display:block; margin-top:-2px; color: var(--muted); font-size:.75rem }
+.controls { display:flex; gap:.5rem; align-items:center }
+.search { padding:.55rem .7rem; border:1px solid var(--ring); border-radius:12px; background: var(--bg-soft); color:var(--text) }
+.search:focus { outline:2px solid color-mix(in oklab, var(--brand) 40%, transparent) }
+
+/* Botones */
+.btn { padding:.55rem .8rem; border:1px solid var(--ring); border-radius:12px; background: color-mix(in oklab, var(--bg-soft) 90%, transparent); cursor:pointer }
+.btn-ghost { background: transparent }
+.btn:hover { filter: brightness(0.98) }
+
+/* Switch */
+.switch { display:flex; gap:.6rem; align-items:center; padding:.35rem .4rem; border-radius:999px; background: color-mix(in oklab, var(--bg-soft) 85%, transparent); border:1px solid var(--ring); cursor:pointer }
+.switch .track { position:relative; width:44px; height:22px; border-radius:999px; background: #d1d5db }
+:root.dark .switch .track { background:#374151 }
+.switch .thumb { position:absolute; top:2px; left:2px; width:18px; height:18px; background:#fff; border-radius:50%; transition:left .2s ease }
+:root.dark .switch .thumb { left:24px }
+.switch svg { width:28px; height:28px; color: var(--brand) }
+
+/* Hero */
+.hero { padding: 2rem 0 1rem }
+.hero .panel { border:1px solid var(--ring); border-radius:22px; padding:1.25rem; background: linear-gradient(135deg, color-mix(in oklab, var(--brand) 6%, var(--bg-soft)), var(--bg-soft)) }
+.hero h2 { margin:.2rem 0; font-size: clamp(1.4rem, 2.5vw, 2.2rem); line-height:1.2 }
+.hero p { color: var(--muted); margin:.25rem 0 0 }
+
+/* Grid */
+.grid { display:grid; gap:1rem; grid-template-columns: repeat(1, minmax(0,1fr)); margin: 1rem 0 2rem }
+@media (min-width: 640px){ .grid { grid-template-columns: repeat(2, minmax(0,1fr)) } }
+@media (min-width: 980px){ .grid { grid-template-columns: repeat(3, minmax(0,1fr)) } }
+
+/* Card */
+.card { border:1px solid var(--ring); border-radius:18px; padding:1rem; background: var(--card); box-shadow: 0 2px 8px rgba(0,0,0,.04) }
+.card h3 { margin:.1rem 0 .25rem; font-size:1rem }
+.meta { color: var(--muted); font-size:.8rem }
+.excerpt { font-size:.92rem; margin:.5rem 0; color: color-mix(in oklab, var(--text) 85%, transparent) }
+.tags { display:flex; gap:.4rem; flex-wrap:wrap; margin:.45rem 0 }
+.tag { font-size:.72rem; padding:.15rem .5rem; border-radius:999px; background: color-mix(in oklab, var(--brand) 20%, transparent); color: color-mix(in oklab, var(--brand) 80%, #3f3f46); border:1px solid color-mix(in oklab, var(--brand) 35%, transparent) }
+audio { width:100%; margin-top:.5rem }
+.reacts { display:flex; gap:.4rem; margin-top:.5rem }
+.reacts button { border:1px solid var(--ring); background: color-mix(in oklab, var(--bg-soft) 90%, transparent); padding:.35rem .6rem; border-radius:12px; cursor:pointer; font-size:.85rem }
+
+/* Footer */
+.footer { border-top:1px solid var(--ring); padding:1rem 0; color:var(--muted); font-size:.9rem }
+
+/* Modal */
+.modal { border: none; padding: 0; background: transparent }
+.modal::backdrop { background: rgba(0,0,0,.35) }
+.modal-box { width:min(560px, 92vw); border:1px solid var(--ring); border-radius:16px; background: var(--bg-soft); color:var(--text); padding:1rem 1rem .75rem }
+.modal-box h3 { margin:.2rem 0 1rem; font-size:1.15rem }
+.modal-box label { display:block; font-size:.9rem; margin:.5rem 0 }
+.modal-box input, .modal-box textarea {
+  width:100%; padding:.6rem .7rem; margin-top:.3rem;
+  border:1px solid var(--ring); border-radius:12px; background: var(--bg); color:var(--text)
+}
+.modal-actions { display:flex; justify-content:flex-end; gap:.5rem; margin-top:.8rem }
